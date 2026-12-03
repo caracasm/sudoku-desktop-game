@@ -70,4 +70,18 @@ public class FileSudokuBoardDaoTest {
 
     }
 
+    @Test
+    public void testNames() {
+        try (Dao<SudokuBoard> dao = SudokuBoardDaoFactory.createSudokuBoardDao(TEST_DIRECTORY)) {
+            dao.write("testBoard1", new SudokuBoard(new BacktrackingSudokuSolver()));
+            dao.write("testBoard2", new SudokuBoard(new BacktrackingSudokuSolver()));
+            
+            var names = dao.names();
+
+            assertTrue(names.contains("testBoard1"));
+            assertTrue(names.contains("testBoard2"));
+        } catch(Exception e){
+            fail(e);
+        }
+    }
 }
